@@ -197,19 +197,9 @@ button {
   display: block;
 }
 
-/* Ultra-subtle static optical grain (no expensive blend-mode pass over blur layers) */
+/* Static clean surface (removed full-screen SVG feTurbulence filter that triggers software rasterization) */
 .grain-layer {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.018;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  transform: translateZ(0);
-}
-
-[data-theme="dark"] .grain-layer {
-  opacity: 0.025;
+  display: none;
 }
 
 /* ============================================================================
@@ -224,8 +214,8 @@ button {
     rgba(255, 255, 255, 0.72) 52%,
     rgba(248, 251, 255, 0.62) 100%
   );
-  backdrop-filter: blur(30px) saturate(175%);
-  -webkit-backdrop-filter: blur(30px) saturate(175%);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid var(--glass-border);
   box-shadow:
     0 0 0 1px var(--glass-border-outer),
@@ -428,8 +418,8 @@ button {
   padding: 6px;
   border-radius: var(--radius-pill);
   background: var(--nav-bg);
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
   border: 1px solid var(--glass-border);
   box-shadow:
     0 0 0 1px var(--glass-border-outer),
@@ -728,8 +718,8 @@ button {
   color: var(--ink-primary);
   background: var(--glass-fill-strong);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
   box-shadow: inset 0 1px 0 var(--glass-inner-top), 0 8px 22px -12px rgba(20, 28, 42, 0.14);
 }
 
@@ -747,18 +737,17 @@ button {
 
 .orbital-halo {
   position: absolute;
-  width: 340px;
-  height: 340px;
+  width: 380px;
+  height: 380px;
   border-radius: 50%;
   background: radial-gradient(
-    circle at 32% 30%,
-    var(--accent-soft-blue),
-    var(--accent-soft-sage) 48%,
-    var(--accent-soft-sand) 76%,
-    transparent 100%
+    circle at 38% 36%,
+    var(--accent-soft-blue) 0%,
+    var(--accent-soft-sage) 34%,
+    var(--accent-soft-sand) 58%,
+    transparent 76%
   );
-  filter: blur(36px);
-  opacity: 0.9;
+  opacity: 0.78;
   pointer-events: none;
   animation: breatheHalo 9s ease-in-out infinite alternate;
 }
@@ -1111,8 +1100,8 @@ button {
   border-radius: var(--radius-pill);
   background: var(--glass-fill-subtle);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: inset 0 1px 0 var(--glass-inner-top);
 }
 
@@ -1941,25 +1930,37 @@ button {
    SLIDE-OVER CASE STUDY GLASS DRAWER
    ============================================================================ */
 
-/* Pause all ambient animations while drawer is open so scrolling hits locked 60/120fps */
+/* Completely freeze expensive background compositing while reading/scrolling the drawer */
 body.drawer-open .status-dot::after,
 body.drawer-open .orbital-halo {
   animation-play-state: paused !important;
+}
+
+body.drawer-open .glass,
+body.drawer-open .nav-capsule,
+body.drawer-open .btn-glass,
+body.drawer-open .segmented {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.drawer-open .page,
+body.drawer-open .nav-shell {
+  pointer-events: none;
 }
 
 .drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(24, 38, 62, 0.26);
+  background: rgba(232, 239, 248, 0.56);
   opacity: 0;
   pointer-events: none;
-  will-change: opacity;
-  transition: opacity 0.28s var(--ease-fluid);
+  transition: opacity 0.24s ease-out;
 }
 
 [data-theme="dark"] .drawer-backdrop {
-  background: rgba(4, 7, 12, 0.58);
+  background: rgba(8, 11, 18, 0.66);
 }
 
 .drawer-backdrop.open {
@@ -1967,7 +1968,7 @@ body.drawer-open .orbital-halo {
   pointer-events: auto;
 }
 
-/* Solid luminous porcelain surface (zero backdrop-filter readback = zero scroll jank) */
+/* Crisp opaque accelerated drawer panel: zero nested blur or gradient scroll repaint */
 .drawer-panel {
   position: fixed;
   top: 16px;
@@ -1975,34 +1976,21 @@ body.drawer-open .orbital-halo {
   bottom: 16px;
   width: min(560px, calc(100% - 32px));
   z-index: 90;
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(ellipse 90% 42% at 10% 0%, rgba(168, 208, 250, 0.22), transparent 68%),
-    radial-gradient(ellipse 80% 40% at 100% 6%, rgba(162, 224, 210, 0.18), transparent 68%),
-    linear-gradient(180deg, #fcfdff 0%, #f5f8fc 100%);
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  box-shadow:
-    0 0 0 1px rgba(48, 86, 134, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 24px 64px -18px rgba(18, 28, 44, 0.26);
+  border-radius: 26px;
+  background: #f8fafd;
+  border: 1px solid rgba(48, 86, 134, 0.10);
+  box-shadow: 0 24px 64px -18px rgba(18, 28, 44, 0.24);
   transform: translate3d(calc(100% + 28px), 0, 0);
-  will-change: transform;
-  transition: transform 0.44s var(--ease-spring);
+  transition: transform 0.38s var(--ease-spring);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  isolation: isolate;
 }
 
 [data-theme="dark"] .drawer-panel {
-  background:
-    radial-gradient(ellipse 90% 42% at 10% 0%, rgba(92, 126, 160, 0.20), transparent 68%),
-    radial-gradient(ellipse 80% 40% at 100% 6%, rgba(86, 128, 118, 0.16), transparent 68%),
-    linear-gradient(180deg, #171c26 0%, #11161f 100%);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 24px 64px -18px rgba(0, 0, 0, 0.65);
+  background: #141923;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.65);
 }
 
 .drawer-panel.open {
@@ -2014,8 +2002,13 @@ body.drawer-open .orbital-halo {
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px 16px;
+  background: linear-gradient(90deg, rgba(168, 208, 250, 0.14), rgba(162, 224, 210, 0.10), #f8fafd);
   border-bottom: 1px solid var(--hairline);
   flex-shrink: 0;
+}
+
+[data-theme="dark"] .drawer-header {
+  background: linear-gradient(90deg, rgba(92, 126, 160, 0.16), rgba(86, 128, 118, 0.12), #141923);
 }
 
 .drawer-kicker {
@@ -2032,10 +2025,14 @@ body.drawer-open .orbital-halo {
   overflow-x: hidden;
   flex: 1;
   min-height: 0;
+  background: #f8fafd;
   overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: rgba(62, 114, 168, 0.26) transparent;
+}
+
+[data-theme="dark"] .drawer-body {
+  background: #141923;
 }
 
 .drawer-body::-webkit-scrollbar {
@@ -2139,8 +2136,8 @@ body.drawer-open .orbital-halo {
   border-radius: var(--radius-pill);
   background: rgba(16, 22, 34, 0.90);
   color: #ffffff;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 13px;
   font-weight: 500;

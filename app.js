@@ -6,7 +6,7 @@ import {
   EDUCATION,
   AWARDS,
   SKILL_GROUPS,
-} from "./data.js?v=20261222c";
+} from "./data.js?v=20261222d";
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -420,6 +420,7 @@ const drawerBody = document.getElementById("drawer-body");
 const drawerKicker = document.getElementById("drawer-kicker");
 let isDrawerOpen = false;
 let resumeFluidCanvas = null;
+let stopDrawerWheel = null;
 
 function openDrawer({ kicker, title, role, period, summary, bullets, tags, links }) {
   drawerKicker.textContent = kicker;
@@ -447,6 +448,7 @@ function openDrawer({ kicker, title, role, period, summary, bullets, tags, links
         : ""
     }
   `;
+  if (stopDrawerWheel) stopDrawerWheel();
   drawerBody.scrollTop = 0;
   isDrawerOpen = true;
   drawerBackdrop.classList.add("open");
@@ -459,6 +461,7 @@ function openDrawer({ kicker, title, role, period, summary, bullets, tags, links
 
 function closeDrawer() {
   if (!isDrawerOpen) return;
+  if (stopDrawerWheel) stopDrawerWheel();
   isDrawerOpen = false;
   drawerBackdrop.classList.remove("open");
   drawerPanel.classList.remove("open");
@@ -474,6 +477,53 @@ drawerBackdrop.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeDrawer();
 });
+
+/* Inertial silky wheel scrolling inside drawer for Windows discrete mouse wheels (trackpads stay 100% native) */
+(() => {
+  let target = 0;
+  let current = 0;
+  let raf = null;
+
+  const stop = () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+  };
+  stopDrawerWheel = stop;
+
+  const tick = () => {
+    const diff = target - current;
+    if (Math.abs(diff) < 0.6) {
+      drawerBody.scrollTop = target;
+      stop();
+      return;
+    }
+    current += diff * 0.24;
+    drawerBody.scrollTop = current;
+    raf = requestAnimationFrame(tick);
+  };
+
+  drawerBody.addEventListener(
+    "wheel",
+    (e) => {
+      if (prefersReducedMotion || e.ctrlKey) return;
+      const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * drawerBody.clientHeight : e.deltaY;
+      // Only smooth discrete mouse-wheel ticks; leave trackpad micro-deltas 100% native
+      if (Math.abs(delta) < 48) {
+        stop();
+        return;
+      }
+      e.preventDefault();
+      const maxScroll = Math.max(0, drawerBody.scrollHeight - drawerBody.clientHeight);
+      if (!raf) current = drawerBody.scrollTop;
+      target = Math.max(0, Math.min(maxScroll, (raf ? target : drawerBody.scrollTop) + delta * 1.12));
+      if (!raf) raf = requestAnimationFrame(tick);
+    },
+    { passive: false }
+  );
+
+  drawerBody.addEventListener("pointerdown", stop, { passive: true });
+  drawerBody.addEventListener("touchstart", stop, { passive: true });
+})();
 
 /* Delegate click events */
 document.addEventListener("click", (e) => {
