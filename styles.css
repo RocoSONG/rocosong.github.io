@@ -197,19 +197,19 @@ button {
   display: block;
 }
 
-/* Ultra-subtle optical grain to elevate glass realism */
+/* Ultra-subtle static optical grain (no expensive blend-mode pass over blur layers) */
 .grain-layer {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.026;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  transform: translateZ(0);
 }
 
 [data-theme="dark"] .grain-layer {
-  opacity: 0.04;
+  opacity: 0.025;
 }
 
 /* ============================================================================
@@ -1942,11 +1942,12 @@ button {
   inset: 0;
   z-index: 80;
   background: var(--scrim);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.38s var(--ease-fluid);
+  will-change: opacity;
+  transition: opacity 0.34s var(--ease-fluid);
 }
 
 .drawer-backdrop.open {
@@ -1962,22 +1963,28 @@ button {
   width: min(560px, calc(100% - 32px));
   z-index: 90;
   border-radius: var(--radius-xl);
-  background: var(--drawer-bg);
-  backdrop-filter: blur(36px) saturate(180%);
-  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  background: rgba(252, 253, 255, 0.94);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
   border: 1px solid var(--glass-border);
   box-shadow:
     inset 0 1px 0 var(--glass-inner-top),
-    0 28px 72px -18px rgba(10, 14, 24, 0.34);
-  transform: translateX(calc(100% + 28px));
-  transition: transform 0.56s var(--ease-spring);
+    0 24px 64px -18px rgba(18, 28, 44, 0.28);
+  transform: translate3d(calc(100% + 28px), 0, 0);
+  will-change: transform;
+  contain: layout paint style;
+  transition: transform 0.52s var(--ease-spring);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
+[data-theme="dark"] .drawer-panel {
+  background: rgba(20, 25, 34, 0.94);
+}
+
 .drawer-panel.open {
-  transform: translateX(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .drawer-header {
@@ -1986,6 +1993,7 @@ button {
   justify-content: space-between;
   padding: 20px 24px 16px;
   border-bottom: 1px solid var(--hairline);
+  flex-shrink: 0;
 }
 
 .drawer-kicker {
@@ -1999,7 +2007,14 @@ button {
 .drawer-body {
   padding: 24px;
   overflow-y: auto;
+  overflow-x: hidden;
   flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  transform: translateZ(0);
+  will-change: scroll-position;
+  contain: layout paint;
   scrollbar-width: thin;
   scrollbar-color: rgba(62, 114, 168, 0.24) transparent;
 }

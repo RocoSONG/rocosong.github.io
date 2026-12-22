@@ -418,6 +418,8 @@ const drawerBackdrop = document.getElementById("drawer-backdrop");
 const drawerPanel = document.getElementById("drawer-panel");
 const drawerBody = document.getElementById("drawer-body");
 const drawerKicker = document.getElementById("drawer-kicker");
+let isDrawerOpen = false;
+let resumeFluidCanvas = null;
 
 function openDrawer({ kicker, title, role, period, summary, bullets, tags, links }) {
   drawerKicker.textContent = kicker;
@@ -445,6 +447,8 @@ function openDrawer({ kicker, title, role, period, summary, bullets, tags, links
         : ""
     }
   `;
+  drawerBody.scrollTop = 0;
+  isDrawerOpen = true;
   drawerBackdrop.classList.add("open");
   drawerPanel.classList.add("open");
   drawerBackdrop.setAttribute("aria-hidden", "false");
@@ -453,11 +457,14 @@ function openDrawer({ kicker, title, role, period, summary, bullets, tags, links
 }
 
 function closeDrawer() {
+  if (!isDrawerOpen) return;
+  isDrawerOpen = false;
   drawerBackdrop.classList.remove("open");
   drawerPanel.classList.remove("open");
   drawerBackdrop.setAttribute("aria-hidden", "true");
   drawerPanel.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  if (resumeFluidCanvas) resumeFluidCanvas();
 }
 
 document.getElementById("drawer-close").addEventListener("click", closeDrawer);
@@ -631,17 +638,28 @@ function initScrollSpy() {
 function initPointerEffects() {
   if (prefersReducedMotion || !window.matchMedia("(pointer: fine)").matches) return;
 
+  let pointerRaf = null;
+  let lastX = 0;
+  let lastY = 0;
+  const interactiveCards = Array.from(document.querySelectorAll(".glass-interactive"));
+
   document.addEventListener("pointermove", (e) => {
-    const cards = document.querySelectorAll(".glass-interactive");
-    cards.forEach((card) => {
-      const rect = card.getBoundingClientRect();
-      if (rect.bottom < -60 || rect.top > window.innerHeight + 60) return;
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty("--mx", `${x}px`);
-      card.style.setProperty("--my", `${y}px`);
+    if (isDrawerOpen) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (pointerRaf) return;
+    pointerRaf = requestAnimationFrame(() => {
+      pointerRaf = null;
+      if (isDrawerOpen) return;
+      for (let i = 0; i < interactiveCards.length; i++) {
+        const card = interactiveCards[i];
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom < -60 || rect.top > window.innerHeight + 60) continue;
+        card.style.setProperty("--mx", `${lastX - rect.left}px`);
+        card.style.setProperty("--my", `${lastY - rect.top}px`);
+      }
     });
-  });
+  }, { passive: true });
 
   // Gentle 3D refractive tilt on Hero lens card
   document.querySelectorAll(".tilt-card").forEach((card) => {
@@ -726,7 +744,9 @@ function initFluidCanvas() {
 
   let width = 0;
   let height = 0;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // Soft ambient blurred orbs look identical at 1x while cutting GPU fill rate by 4x on HiDPI
+  const dpr = 1;
+  let rafId = null;
 
   const mouse = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35 };
 
@@ -773,6 +793,7 @@ function initFluidCanvas() {
   }, { passive: true });
 
   const render = (time) => {
+    rafId = null;
     const pal = getPalette();
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, width, height);
@@ -797,10 +818,22 @@ function initFluidCanvas() {
       ctx.fill();
     }
 
-    if (!prefersReducedMotion) requestAnimationFrame(render);
+    if (!prefersReducedMotion && !isDrawerOpen && !document.hidden) {
+      rafId = requestAnimationFrame(render);
+    }
   };
 
-  requestAnimationFrame(render);
+  resumeFluidCanvas = () => {
+    if (!rafId && !prefersReducedMotion && !isDrawerOpen && !document.hidden) {
+      rafId = requestAnimationFrame(render);
+    }
+  };
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && resumeFluidCanvas) resumeFluidCanvas();
+  });
+
+  rafId = requestAnimationFrame(render);
 }
 
 /* ============================================================================
