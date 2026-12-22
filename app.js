@@ -6,7 +6,7 @@ import {
   EDUCATION,
   AWARDS,
   SKILL_GROUPS,
-} from "./data.js?v=20261222b";
+} from "./data.js?v=20261222c";
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -454,6 +454,7 @@ function openDrawer({ kicker, title, role, period, summary, bullets, tags, links
   drawerBackdrop.setAttribute("aria-hidden", "false");
   drawerPanel.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  document.body.classList.add("drawer-open");
 }
 
 function closeDrawer() {
@@ -464,6 +465,7 @@ function closeDrawer() {
   drawerBackdrop.setAttribute("aria-hidden", "true");
   drawerPanel.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  document.body.classList.remove("drawer-open");
   if (resumeFluidCanvas) resumeFluidCanvas();
 }
 
