@@ -1471,8 +1471,8 @@ button {
   box-shadow: inset 0 1px 0 var(--glass-inner-top);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  justify-content: flex-start;
+  gap: 16px;
 }
 
 .lab-head {
@@ -1526,7 +1526,8 @@ button {
 /* Prompt Flow Simulator */
 .prompt-steps {
   display: grid;
-  gap: 10px;
+  gap: 12px;
+  flex: 1;
   transition: opacity 0.28s ease, transform 0.35s var(--ease-spring);
 }
 
@@ -1536,10 +1537,13 @@ button {
 }
 
 .p-step {
-  padding: 12px 14px;
+  padding: 13px 15px;
   border-radius: var(--radius-sm);
   background: var(--glass-fill-strong);
   border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .p-step-tag {
