@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=20261222d" />
+  <link rel="stylesheet" href="./styles.css?v=20261222e" />
 </head>
 <body>
   <!-- Fluid Low-Saturation Ambient Mesh Canvas -->
@@ -42,6 +42,14 @@
       </div>
 
       <div class="nav-divider" aria-hidden="true"></div>
+
+      <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="打开快捷指令面板" title="快捷搜索与跳转 (Ctrl+K / ⌘K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <span class="cmd-kbd">⌘K</span>
+      </button>
 
       <button class="icon-btn font-toggle-btn" id="font-toggle" type="button" aria-label="切换宋体与楷体" title="切换宋体 / 楷体">
         <span id="font-toggle-label">宋</span>
@@ -112,40 +120,69 @@
 
       <div class="hero-visual reveal visible reveal-delay-2">
         <div class="orbital-halo" aria-hidden="true"></div>
-        <aside class="lens-card glass glass-interactive tilt-card" aria-label="当前状态概览">
+        <aside class="lens-card glass glass-interactive tilt-card" aria-label="当前状态与交互卡片">
           <div class="lens-header">
-            <div class="lens-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+            <div class="lens-tabs" role="tablist" aria-label="切换卡片视图" id="lens-tabs">
+              <button class="lens-tab active" type="button" role="tab" aria-selected="true" data-lens="now">此刻</button>
+              <button class="lens-tab" type="button" role="tab" aria-selected="false" data-lens="journey">轨迹</button>
+              <button class="lens-tab" type="button" role="tab" aria-selected="false" data-lens="card">名片</button>
             </div>
-            <span class="lens-label">PROFILE · NOW</span>
+            <span class="lens-label" id="lens-label">PROFILE · NOW</span>
           </div>
 
-          <div class="lens-core">
-            <div class="lens-kicker">
-              <span class="status-dot" style="width:6px;height:6px"></span>
-              正在构建
+          <!-- Tab 1: Now -->
+          <div class="lens-pane active" data-lens-pane="now">
+            <div class="lens-core">
+              <div class="lens-kicker">
+                <span class="status-dot" style="width:6px;height:6px"></span>
+                正在构建
+              </div>
+              <h2 class="lens-title">组织发展智能工作台</h2>
+              <p class="lens-sub">深圳布宜诺创新科技<br />AI应用工程师（FDE方向）实习生</p>
             </div>
-            <h2 class="lens-title">组织发展智能工作台</h2>
-            <p class="lens-sub">深圳布宜诺创新科技<br />AI应用工程师（FDE方向）实习生</p>
+
+            <div class="lens-grid">
+              <div class="lens-mini">
+                <span class="lens-mini-k">硕士（在读）</span>
+                <span class="lens-mini-v">香港大学 · 空间数据</span>
+              </div>
+              <div class="lens-mini">
+                <span class="lens-mini-k">本科</span>
+                <span class="lens-mini-v">宁诺 · 数学与应用数学</span>
+              </div>
+              <div class="lens-mini">
+                <span class="lens-mini-k">核心方向</span>
+                <span class="lens-mini-v">FDE · Agent · 增长</span>
+              </div>
+              <div class="lens-mini">
+                <span class="lens-mini-k">过往实践</span>
+                <span class="lens-mini-v">三顿半 · 京东 · 众引</span>
+              </div>
+            </div>
           </div>
 
-          <div class="lens-grid">
-            <div class="lens-mini">
-              <span class="lens-mini-k">硕士（在读）</span>
-              <span class="lens-mini-v">香港大学 · 空间数据</span>
+          <!-- Tab 2: Interactive Journey Timeline -->
+          <div class="lens-pane" data-lens-pane="journey">
+            <div class="journey-rail" id="journey-rail"></div>
+            <div class="journey-detail" id="journey-detail"></div>
+          </div>
+
+          <!-- Tab 3: Minimal Digital Business Card -->
+          <div class="lens-pane" data-lens-pane="card">
+            <div class="wallet-card">
+              <div class="wallet-top">
+                <span class="wallet-mono">ZA · 2026</span>
+                <span class="wallet-badge">OPEN TO CONNECT</span>
+              </div>
+              <div class="wallet-name">宋子昂 <em>Song Ziang</em></div>
+              <div class="wallet-role">AI应用工程师（FDE）· AI产品经理 · 港大在读</div>
+              <div class="wallet-actions">
+                <button class="wallet-chip" type="button" data-copy="sza20040918@outlook.com" data-copy-label="邮箱已复制">复制邮箱</button>
+                <button class="wallet-chip" type="button" data-copy="15173318729" data-copy-label="手机号已复制">复制电话</button>
+                <a class="wallet-chip" href="https://github.com/RocoSONG" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
             </div>
-            <div class="lens-mini">
-              <span class="lens-mini-k">本科</span>
-              <span class="lens-mini-v">宁诺 · 数学与应用数学</span>
-            </div>
-            <div class="lens-mini">
-              <span class="lens-mini-k">核心方向</span>
-              <span class="lens-mini-v">FDE · Agent · 增长</span>
-            </div>
-            <div class="lens-mini">
-              <span class="lens-mini-k">过往实践</span>
-              <span class="lens-mini-v">三顿半 · 京东 · 众引</span>
-            </div>
+            <p class="wallet-hint">💡 提示：点击空白背景可泛起柔和流体涟漪；按 <kbd>⌘K</kbd> 可速查全文。</p>
           </div>
 
           <div class="lens-footer">
@@ -234,6 +271,7 @@
         </div>
       </div>
 
+      <div class="skill-evidence-bar" id="skill-evidence-bar" hidden></div>
       <div class="skills-grid reveal" id="skills-grid"></div>
     </section>
 
@@ -292,6 +330,44 @@
     <div class="drawer-body" id="drawer-body"></div>
   </aside>
 
+  <!-- Spotlight Command Palette (⌘K / Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmd-backdrop" aria-hidden="true"></div>
+  <div class="cmd-modal" id="cmd-modal" role="dialog" aria-modal="true" aria-label="快捷指令面板" aria-hidden="true">
+    <div class="cmd-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input id="cmd-input" type="text" placeholder="搜索经历、项目、技能、切换字体或主题..." autocomplete="off" />
+      <button class="cmd-esc" id="cmd-close" type="button">Esc</button>
+    </div>
+    <div class="cmd-list" id="cmd-list"></div>
+  </div>
+
+  <!-- Floating Mini-Agent Console ("问问我") -->
+  <button class="ask-fab" id="ask-fab" type="button" aria-label="打开关于宋子昂的迷你问答助手" aria-expanded="false">
+    <span class="ask-fab-dot" aria-hidden="true"></span>
+    <span>问问我</span>
+  </button>
+
+  <aside class="ask-panel" id="ask-panel" aria-label="关于宋子昂的互动问答" aria-hidden="true">
+    <div class="ask-header">
+      <div>
+        <div class="ask-title">Ask Ziang · 互动名片</div>
+        <div class="ask-sub">基于简历与真实源码信息即时回复</div>
+      </div>
+      <button class="icon-btn" id="ask-close" type="button" aria-label="收起问答">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="ask-prompts" id="ask-prompts"></div>
+    <div class="ask-stream" id="ask-stream">
+      <div class="ask-welcome">你好，我是宋子昂的数字名片 👋 点击上方任意问题，即可查看对应经历、技术栈或直接跳转项目 Demo。</div>
+    </div>
+  </aside>
+
   <!-- Dynamic Island Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -300,6 +376,6 @@
     <span id="toast-text">已复制</span>
   </div>
 
-  <script type="module" src="./app.js?v=20261222d"></script>
+  <script type="module" src="./app.js?v=20261222e"></script>
 </body>
 </html>

@@ -454,3 +454,113 @@ export const SKILL_GROUPS = [
     ],
   },
 ];
+
+export const JOURNEY_NODES = [
+  { year: "2022.9", title: "宁波诺丁汉大学", sub: "数学与应用数学（已毕业）", note: "统计模型、随机过程、优化理论与科学计算" },
+  { year: "2024.6", title: "MGCC 众引传播", sub: "解决方案实习", note: "Python/R + LLM 辅助行业研究，50 万搜索预算 CPE/CPM ↓40%" },
+  { year: "2025.5", title: "京东零售", sub: "平台产品运营实习", note: "618 拉新转化 5%、每周爆款 GMV 120万+、AI 选品 Skill" },
+  { year: "2026.2", title: "独立开发双项目", sub: "Prompt Architect · 增长罗盘", note: "任务成功率 +80%，策划周期 7天→1h，全栈上线 Demo" },
+  { year: "2026.5", title: "三顿半咖啡", sub: "AI产品经理实习", note: "客服 Agent 规则矩阵与评测集、UAT 验收及动销看板" },
+  { year: "2026.9", title: "香港大学 · 布宜诺", sub: "硕士在读 · FDE 实习", note: "空间数据科学 + 端到端交付组织发展智能工作台 v1.416" },
+];
+
+export const FDE_FLOW_DETAILS = {
+  "01": {
+    label: "Moka / OA → 状态机 → 归档",
+    detail: "覆盖入职资料收集审核、部门确认、签约与放弃入职保密说明；离职支持普通与协商路径（补偿测算/交接结算/行政账号关闭），支持流程退回重办并与档案解耦。",
+  },
+  "02": {
+    label: "本地 OCR → 规则校验 → 人工兜底",
+    detail: "身份证、学生证、学历学位与工资截图均在本地 OCR 解析，原件绝不外发至外部大模型；DeepSeek 仅辅助钉钉文字语义理解，识别不清时保留人工核对入口。",
+  },
+  "03": {
+    label: "钉钉 Stream 机器人 ↔ 工作台回写",
+    detail: "打通 Moka 实时同步、企业邮箱与钉钉 OA / 通讯录 / 考勤 / 年假；自动推送核对与行政关闭通知，并将符合规则的机器人回复回写业务状态。",
+  },
+  "04": {
+    label: "模板引擎 → PDF / 档案库 → Excel",
+    detail: "按签约主体填充 python-docx 生成合同与证明并输出 PDF；资料库按一二级部门归档支持检索与历史导入，同步输出人员总表与月度薪资确认 Excel。",
+  },
+};
+
+export const SKILL_EVIDENCE = {
+  "LLM API": [{ label: "布宜诺 FDE 工作台", type: "exp", id: "bueno" }, { label: "增长罗盘 Copilot", type: "proj", id: "growth-compass" }, { label: "MGCC 众引传播", type: "exp", id: "mgcc" }],
+  "Prompt Engineering": [{ label: "Prompt Architect", type: "proj", id: "prompt-skill" }, { label: "三顿半客服 Agent", type: "exp", id: "saturnbird" }],
+  "Agent Workflow": [{ label: "布宜诺 FDE 工作台", type: "exp", id: "bueno" }, { label: "三顿半客服 Agent", type: "exp", id: "saturnbird" }],
+  "意图识别": [{ label: "三顿半客服 Agent", type: "exp", id: "saturnbird" }],
+  "动态追问": [{ label: "Prompt Architect", type: "proj", id: "prompt-skill" }, { label: "三顿半客服 Agent", type: "exp", id: "saturnbird" }],
+  "结构化输出": [{ label: "Prompt Architect", type: "proj", id: "prompt-skill" }, { label: "京东 AI 选品 Skill", type: "exp", id: "jd" }],
+  "知识库构建": [{ label: "三顿半客服 Agent", type: "exp", id: "saturnbird" }],
+  "测试集与评测": [{ label: "三顿半客服 Agent", type: "exp", id: "saturnbird" }, { label: "Prompt Architect", type: "proj", id: "prompt-skill" }],
+  "异常兜底": [{ label: "三顿半客服 Agent", type: "exp", id: "saturnbird" }, { label: "增长罗盘 Copilot", type: "proj", id: "growth-compass" }],
+  "PRD": [{ label: "三顿半 AI产品经理", type: "exp", id: "saturnbird" }, { label: "增长罗盘 Copilot", type: "proj", id: "growth-compass" }],
+  "UAT": [{ label: "三顿半 AI产品经理", type: "exp", id: "saturnbird" }],
+  "SOP": [{ label: "三顿半 AI产品经理", type: "exp", id: "saturnbird" }],
+  "智能选品": [{ label: "京东零售", type: "exp", id: "jd" }],
+  "漏斗分析": [{ label: "京东零售", type: "exp", id: "jd" }, { label: "三顿半咖啡", type: "exp", id: "saturnbird" }],
+  "A/B Test": [{ label: "增长罗盘 Copilot", type: "proj", id: "growth-compass" }, { label: "京东零售", type: "exp", id: "jd" }, { label: "MGCC 众引传播", type: "exp", id: "mgcc" }],
+  "t 检验": [{ label: "增长罗盘 Copilot", type: "proj", id: "growth-compass" }],
+  "Python": [{ label: "布宜诺 FDE 工作台", type: "exp", id: "bueno" }, { label: "MGCC 众引传播", type: "exp", id: "mgcc" }],
+  "R": [{ label: "MGCC 众引传播", type: "exp", id: "mgcc" }],
+  "可视化看板": [{ label: "三顿半动销看板", type: "exp", id: "saturnbird" }, { label: "京东 AI 选品看板", type: "exp", id: "jd" }],
+  "自动化监测与复盘": [{ label: "京东 618 开卡礼监测", type: "exp", id: "jd" }],
+  "Claude Code Skill": [{ label: "Prompt Architect", type: "proj", id: "prompt-skill" }, { label: "京东 AI 选品 Skill", type: "exp", id: "jd" }],
+  "Serverless": [{ label: "增长罗盘 Copilot", type: "proj", id: "growth-compass" }],
+  "GitHub Pages": [{ label: "增长罗盘 Copilot", type: "proj", id: "growth-compass" }, { label: "本个人主页", type: "url", url: "https://rocosong.github.io/" }],
+  "Vercel": [{ label: "增长罗盘 Copilot", type: "proj", id: "growth-compass" }],
+  "工作流自动化": [{ label: "布宜诺 FDE 工作台", type: "exp", id: "bueno" }, { label: "京东 618 监测流", type: "exp", id: "jd" }],
+  "降级与重试机制": [{ label: "增长罗盘 Copilot", type: "proj", id: "growth-compass" }, { label: "布宜诺 FDE 工作台", type: "exp", id: "bueno" }],
+};
+
+export const ASSISTANT_QA = [
+  {
+    id: "fde",
+    prompt: "布宜诺 FDE 实习做了什么？",
+    answer:
+      "目前在深圳布宜诺创新科技担任 AI应用工程师（FDE方向）实习生，端到端搭建并交付组织发展（HR）智能工作台（v1.416，315 个已核验业务文件，220 项专项测试通过）。技术栈采用 React 19 + TypeScript + Node.js + FastAPI + SQLite，打通 Moka、钉钉 OA/机器人与企业邮箱，核心亮点是隐私优先的混合 AI 架构——身份证/工资图走本地 OCR 不外发原件，DeepSeek 仅辅助钉钉文本语义理解，并自动化输出合同 Word/PDF 与 Excel 报表。",
+    actions: [
+      { label: "展开 FDE 详拆 →", type: "exp", id: "bueno" },
+      { label: "GitHub 私有仓库 ↗", type: "url", url: "https://github.com/RocoSONG/FDE-SaaS-project" },
+    ],
+  },
+  {
+    id: "saturnbird",
+    prompt: "三顿半怎么做 AI产品经理？",
+    answer:
+      "在三顿半咖啡担任 AI产品经理，主导小程序客服 Agent 的规则建模与 PRD 拆解：设计意图分类、槽位采集与“顿点+现金”可解释推荐决策矩阵；规划多轮对话状态流、知识库与异常兜底/转人工策略；牵头搭建典型问法评测集与 UAT 验收机制。同时落地“新品尝鲜”增长（数万级 GMV 增量）和库存动销看板（2000+ 件清仓）。",
+    actions: [
+      { label: "查看三顿半详情 →", type: "exp", id: "saturnbird" },
+    ],
+  },
+  {
+    id: "projects",
+    prompt: "最推荐看哪个个人项目？",
+    answer:
+      "推荐两个互补的独立开发项目：\n1.「增长罗盘 · Northstar」：AI 用户增长 Copilot，把增长策划周期从 7 天缩至 1 小时，内嵌 Lift 预估与 A/B t 检验，已部署全栈在线 Demo。\n2.「Prompt Architect」：Claude Code Skill，把模糊想法通过动态追问转为可执行指令，测试单次成功率提升 80%。",
+    actions: [
+      { label: "体验增长罗盘 Demo ↗", type: "url", url: "https://rocosong.github.io/northstar/" },
+      { label: "Prompt Architect 源码 ↗", type: "url", url: "https://github.com/RocoSONG/prompt-architect" },
+    ],
+  },
+  {
+    id: "bg",
+    prompt: "教育背景和核心优势？",
+    answer:
+      "本科毕业于宁波诺丁汉大学数学与应用数学，目前攻读香港大学地理空间数据科学硕士。核心优势在于“数学统计底座 × AI 产品规则设计 × FDE 全栈工程交付”三者打通：既能写 PRD、拆漏斗和设计评测集，也能亲手落地 React/FastAPI/Serverless/OCR/Agent 工作流。",
+    actions: [
+      { label: "跳转到能力图谱 →", type: "scroll", target: "skills" },
+      { label: "打开 ⌘K 速查", type: "palette" },
+    ],
+  },
+  {
+    id: "contact",
+    prompt: "怎么联系宋子昂？",
+    answer:
+      "欢迎交流 AI 应用工程（FDE）、AI Agent 产品设计或数据增长相关机会。邮箱：sza20040918@outlook.com，电话：15173318729，GitHub：@RocoSONG。",
+    actions: [
+      { label: "复制邮箱", type: "copy", value: "sza20040918@outlook.com", msg: "邮箱已复制" },
+      { label: "复制手机号", type: "copy", value: "15173318729", msg: "手机号已复制" },
+      { label: "访问 GitHub ↗", type: "url", url: "https://github.com/RocoSONG" },
+    ],
+  },
+];

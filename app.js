@@ -6,7 +6,11 @@ import {
   EDUCATION,
   AWARDS,
   SKILL_GROUPS,
-} from "./data.js?v=20261222d";
+  JOURNEY_NODES,
+  FDE_FLOW_DETAILS,
+  SKILL_EVIDENCE,
+  ASSISTANT_QA,
+} from "./data.js?v=20261222e";
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -82,17 +86,21 @@ function renderExperiences() {
             <span class="wb-title">组织发展智能工作台 · v1.416</span>
             <span>315 文件 · 220 项测试</span>
           </div>
-          <div class="wb-grid">
+          <div class="wb-grid" id="wb-grid">
             ${current.modules
               .map(
-                (mod) => `
-              <div class="wb-tile">
+                (mod, idx) => `
+              <button class="wb-tile ${idx === 0 ? "active" : ""}" type="button" data-fde-node="${mod.code}">
                 <div class="wb-code">${mod.code}</div>
                 <div class="wb-name">${mod.name}</div>
                 <div class="wb-desc">${mod.desc}</div>
-              </div>`
+              </button>`
               )
               .join("")}
+          </div>
+          <div class="wb-flow-box" id="wb-flow-box">
+            <strong>${FDE_FLOW_DETAILS["01"].label}</strong>
+            <span>${FDE_FLOW_DETAILS["01"].detail}</span>
           </div>
           <div class="wb-note">${current.stack || "React 19 · TypeScript · FastAPI · Node.js · SQLite"}</div>
         </div>
@@ -404,7 +412,12 @@ function renderSkills() {
       </div>
       <p class="skill-desc">${g.desc}</p>
       <div class="skill-pills">
-        ${g.items.map((item) => `<span class="skill-pill">${item}</span>`).join("")}
+        ${g.items
+          .map((item) => {
+            const has = Boolean(SKILL_EVIDENCE[item]);
+            return `<button class="skill-pill ${has ? "has-evidence" : ""}" type="button" data-skill-pick="${item}">${item}</button>`;
+          })
+          .join("")}
       </div>
     </article>`
   ).join("");
@@ -574,6 +587,61 @@ document.addEventListener("click", (e) => {
   const copyTrigger = e.target.closest("[data-copy]");
   if (copyTrigger) {
     copyText(copyTrigger.dataset.copy, copyTrigger.dataset.copyLabel || "已复制到剪贴板");
+    return;
+  }
+
+  const fdeNodeBtn = e.target.closest("[data-fde-node]");
+  if (fdeNodeBtn) {
+    const code = fdeNodeBtn.dataset.fdeNode;
+    const info = FDE_FLOW_DETAILS[code];
+    if (info) {
+      document.querySelectorAll("#wb-grid .wb-tile").forEach((b) => b.classList.toggle("active", b === fdeNodeBtn));
+      const box = document.getElementById("wb-flow-box");
+      if (box) {
+        box.style.opacity = "0.35";
+        setTimeout(() => {
+          box.innerHTML = `<strong>${info.label}</strong><span>${info.detail}</span>`;
+          box.style.opacity = "1";
+        }, 120);
+      }
+    }
+    return;
+  }
+
+  const skillPick = e.target.closest("[data-skill-pick]");
+  if (skillPick) {
+    const skillName = skillPick.dataset.skillPick;
+    const ev = SKILL_EVIDENCE[skillName];
+    document.querySelectorAll(".skill-pill").forEach((p) => p.classList.toggle("selected", p === skillPick));
+    const bar = document.getElementById("skill-evidence-bar");
+    if (bar) {
+      if (ev?.length) {
+        bar.hidden = false;
+        bar.innerHTML = `
+          <div class="skill-evidence-left">
+            <span><strong>${skillName}</strong> 已应用于：</span>
+            ${ev
+              .map((item) => {
+                if (item.type === "url") return `<a class="ev-chip" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.label} ↗</a>`;
+                if (item.type === "exp") return `<button class="ev-chip" type="button" data-open-exp="${item.id}">${item.label} →</button>`;
+                return `<button class="ev-chip" type="button" data-open-proj="${item.id}">${item.label} →</button>`;
+              })
+              .join("")}
+          </div>
+          <button class="cmd-esc" type="button" id="clear-skill-ev">收起</button>
+        `;
+      } else {
+        bar.hidden = false;
+        bar.innerHTML = `<div class="skill-evidence-left"><strong>${skillName}</strong> 已融入日常项目分析与工程实践中。</div><button class="cmd-esc" type="button" id="clear-skill-ev">收起</button>`;
+      }
+    }
+    return;
+  }
+
+  if (e.target.closest("#clear-skill-ev")) {
+    const bar = document.getElementById("skill-evidence-bar");
+    if (bar) bar.hidden = true;
+    document.querySelectorAll(".skill-pill.selected").forEach((p) => p.classList.remove("selected"));
   }
 });
 
@@ -801,6 +869,7 @@ function initFluidCanvas() {
   let rafId = null;
 
   const mouse = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35 };
+  const ripples = [];
 
   const orbs = [
     { x: 0.18, y: 0.22, r: 0.42, vx: 0.00018, vy: 0.00012, phase: 0.2, kind: "blue" },
@@ -844,6 +913,14 @@ function initFluidCanvas() {
     mouse.ty = e.clientY / Math.max(1, height);
   }, { passive: true });
 
+  // Gentle pearlescent water-glass ripple when clicking empty background space
+  document.addEventListener("click", (e) => {
+    if (isDrawerOpen || prefersReducedMotion) return;
+    if (e.target.closest("button, a, input, aside, .glass, .nav-capsule, .cmd-modal, .ask-panel")) return;
+    ripples.push({ x: e.clientX, y: e.clientY, r: 10, alpha: 0.34 });
+    if (ripples.length > 5) ripples.shift();
+  });
+
   const render = (time) => {
     rafId = null;
     const pal = getPalette();
@@ -868,6 +945,25 @@ function initFluidCanvas() {
       ctx.beginPath();
       ctx.arc(ox, oy, radius, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    // Subtle expanding glass ripples
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 4.2;
+      rp.alpha *= 0.962;
+      if (rp.alpha < 0.012) {
+        ripples.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle =
+        document.documentElement.getAttribute("data-theme") === "dark"
+          ? `rgba(170, 200, 232, ${rp.alpha.toFixed(3)})`
+          : `rgba(88, 146, 198, ${rp.alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
     }
 
     if (!prefersReducedMotion && !isDrawerOpen && !document.hidden) {
@@ -987,6 +1083,313 @@ document.getElementById("print-btn").addEventListener("click", () => {
 });
 
 /* ============================================================================
+   8. HERO INTERACTIVE LENS DECK (此刻 / 轨迹 / 名片)
+   ============================================================================ */
+
+function initLensDeck() {
+  const tabsWrap = document.getElementById("lens-tabs");
+  const label = document.getElementById("lens-label");
+  if (!tabsWrap) return;
+
+  const labels = { now: "PROFILE · NOW", journey: "TIMELINE · 22—27", card: "WALLET · ID" };
+  tabsWrap.querySelectorAll(".lens-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.dataset.lens;
+      tabsWrap.querySelectorAll(".lens-tab").forEach((t) => {
+        t.classList.toggle("active", t === tab);
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      });
+      document.querySelectorAll("[data-lens-pane]").forEach((pane) => {
+        pane.classList.toggle("active", pane.dataset.lensPane === key);
+      });
+      if (label) label.textContent = labels[key] || "PROFILE";
+    });
+  });
+
+  // Render interactive journey timeline
+  const rail = document.getElementById("journey-rail");
+  const detail = document.getElementById("journey-detail");
+  if (!rail || !detail) return;
+
+  const showNode = (idx) => {
+    const n = JOURNEY_NODES[idx];
+    if (!n) return;
+    rail.querySelectorAll(".journey-node").forEach((b, i) => b.classList.toggle("active", i === idx));
+    detail.innerHTML = `
+      <div class="journey-detail-head">
+        <h3>${n.title}</h3>
+        <span>${n.year}</span>
+      </div>
+      <p class="journey-detail-sub">${n.sub}</p>
+      <p class="journey-detail-note">${n.note}</p>
+    `;
+  };
+
+  rail.innerHTML = JOURNEY_NODES.map(
+    (n, i) =>
+      `<button class="journey-node ${i === JOURNEY_NODES.length - 1 ? "active" : ""}" type="button" data-j-idx="${i}">
+        <span class="jy">${n.year}</span>
+        <span class="jt">${n.title}</span>
+      </button>`
+  ).join("");
+
+  rail.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-j-idx]");
+    if (btn) showNode(parseInt(btn.dataset.jIdx, 10));
+  });
+  showNode(JOURNEY_NODES.length - 1);
+}
+
+/* ============================================================================
+   9. SPOTLIGHT COMMAND PALETTE (⌘K / Ctrl+K / /)
+   ============================================================================ */
+
+let openCommandPalette = () => {};
+
+function initCommandPalette() {
+  const trigger = document.getElementById("cmd-trigger");
+  const backdrop = document.getElementById("cmd-backdrop");
+  const modal = document.getElementById("cmd-modal");
+  const input = document.getElementById("cmd-input");
+  const list = document.getElementById("cmd-list");
+  const closeBtn = document.getElementById("cmd-close");
+  if (!modal || !input || !list) return;
+
+  const items = [
+    ...EXPERIENCES.map((e) => ({
+      title: `${e.company} · ${e.role}`,
+      sub: e.period,
+      group: e.isCurrent ? "当前实习" : "实习经历",
+      run: () => openDrawer({ kicker: e.isCurrent ? "CURRENT INTERNSHIP" : "INTERNSHIP CASE STUDY", title: e.company, role: e.role, period: e.period, summary: e.summary, bullets: e.bullets, tags: e.skills, links: e.links }),
+    })),
+    ...PROJECTS.map((p) => ({
+      title: p.title,
+      sub: p.subtitle,
+      group: "独立项目",
+      run: () => openDrawer({ kicker: "INDEPENDENT PROJECT", title: p.title, role: p.subtitle, period: p.period, summary: p.summary, bullets: p.bullets, tags: p.tags, links: p.links }),
+    })),
+    { title: "打开在线 Demo · 增长罗盘 Northstar", sub: "rocosong.github.io/northstar/", group: "外链", run: () => window.open("https://rocosong.github.io/northstar/", "_blank", "noopener") },
+    { title: "访问 GitHub · @RocoSONG", sub: "github.com/RocoSONG", group: "外链", run: () => window.open("https://github.com/RocoSONG", "_blank", "noopener") },
+    { title: "打开「问问我」互动名片助手", sub: "快捷了解经历、项目与联系信息", group: "交互", run: () => openAskPanel() },
+    { title: "切换字体（宋体 / 楷体）", sub: "即时切换中文字体风格", group: "外观", run: () => document.getElementById("font-toggle")?.click() },
+    { title: "切换主题（极昼雾玻 / 静夜墨玻）", sub: "即时切换浅色 / 深色玻璃主题", group: "外观", run: () => document.getElementById("theme-toggle")?.click() },
+    { title: "复制邮箱", sub: "sza20040918@outlook.com", group: "联系", run: () => copyText("sza20040918@outlook.com", "邮箱已复制到剪贴板") },
+    { title: "复制手机号", sub: "15173318729", group: "联系", run: () => copyText("15173318729", "手机号已复制到剪贴板") },
+    ...["experience", "projects", "education", "skills", "contact"].map((id) => ({
+      title: `跳转到「${{ experience: "实习与实践经历", projects: "独立项目与交互实验", education: "教育背景与荣誉", skills: "技能与能力图谱", contact: "联系方式" }[id]}」`,
+      sub: `#${id}`,
+      group: "导航",
+      run: () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
+    })),
+  ];
+
+  let filtered = items;
+  let activeIdx = 0;
+
+  const renderList = () => {
+    if (!filtered.length) {
+      list.innerHTML = `<div class="cmd-empty">没有找到匹配项，试试搜索 “FDE”、“Agent” 或 “增长”</div>`;
+      return;
+    }
+    list.innerHTML = filtered
+      .map(
+        (it, i) => `
+      <button class="cmd-item ${i === activeIdx ? "active" : ""}" type="button" data-cmd-i="${i}">
+        <div>
+          <div class="cmd-item-title">${it.title}</div>
+          <div class="cmd-item-sub">${it.sub}</div>
+        </div>
+        <span class="cmd-item-group">${it.group}</span>
+      </button>`
+      )
+      .join("");
+  };
+
+  const close = () => {
+    backdrop.classList.remove("open");
+    modal.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
+    modal.setAttribute("aria-hidden", "true");
+  };
+
+  openCommandPalette = () => {
+    input.value = "";
+    filtered = items;
+    activeIdx = 0;
+    renderList();
+    backdrop.classList.add("open");
+    modal.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
+    modal.setAttribute("aria-hidden", "false");
+    setTimeout(() => input.focus(), 40);
+  };
+
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    filtered = q ? items.filter((it) => `${it.title} ${it.sub} ${it.group}`.toLowerCase().includes(q)) : items;
+    activeIdx = 0;
+    renderList();
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      activeIdx = filtered.length ? (activeIdx + 1) % filtered.length : 0;
+      renderList();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      activeIdx = filtered.length ? (activeIdx - 1 + filtered.length) % filtered.length : 0;
+      renderList();
+    } else if (e.key === "Enter" && filtered[activeIdx]) {
+      e.preventDefault();
+      const fn = filtered[activeIdx].run;
+      close();
+      fn();
+    }
+  });
+
+  list.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cmd-i]");
+    if (!btn) return;
+    const item = filtered[parseInt(btn.dataset.cmdI, 10)];
+    if (item) {
+      close();
+      item.run();
+    }
+  });
+
+  trigger?.addEventListener("click", openCommandPalette);
+  closeBtn?.addEventListener("click", close);
+  backdrop?.addEventListener("click", close);
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (modal.classList.contains("open")) close();
+      else openCommandPalette();
+    } else if (e.key === "Escape" && modal.classList.contains("open")) {
+      close();
+    } else if (e.key === "/" && !modal.classList.contains("open") && document.activeElement?.tagName !== "INPUT") {
+      e.preventDefault();
+      openCommandPalette();
+    }
+  });
+}
+
+/* ============================================================================
+   10. FLOATING "问问我" MINI-AGENT CONSOLE
+   ============================================================================ */
+
+let openAskPanel = () => {};
+
+function initAskAssistant() {
+  const fab = document.getElementById("ask-fab");
+  const panel = document.getElementById("ask-panel");
+  const closeBtn = document.getElementById("ask-close");
+  const promptsWrap = document.getElementById("ask-prompts");
+  const stream = document.getElementById("ask-stream");
+  if (!fab || !panel || !promptsWrap || !stream) return;
+
+  let typingTimer = null;
+
+  const setOpen = (state) => {
+    panel.classList.toggle("open", state);
+    panel.setAttribute("aria-hidden", state ? "false" : "true");
+    fab.setAttribute("aria-expanded", state ? "true" : "false");
+  };
+
+  openAskPanel = () => setOpen(true);
+
+  promptsWrap.innerHTML = ASSISTANT_QA.map(
+    (qa) => `<button class="ask-chip" type="button" data-qa="${qa.id}">${qa.prompt}</button>`
+  ).join("");
+
+  const playAnswer = (qa) => {
+    if (typingTimer) clearInterval(typingTimer);
+    const u = document.createElement("div");
+    u.className = "ask-msg-user";
+    u.textContent = qa.prompt;
+    stream.appendChild(u);
+
+    const b = document.createElement("div");
+    b.className = "ask-msg-bot";
+    const textEl = document.createElement("div");
+    b.appendChild(textEl);
+    stream.appendChild(b);
+    stream.scrollTop = stream.scrollHeight;
+
+    const full = qa.answer;
+    if (prefersReducedMotion) {
+      textEl.textContent = full;
+      appendActions(b, qa.actions);
+      return;
+    }
+
+    let i = 0;
+    typingTimer = setInterval(() => {
+      i += 3;
+      textEl.textContent = full.slice(0, i);
+      stream.scrollTop = stream.scrollHeight;
+      if (i >= full.length) {
+        clearInterval(typingTimer);
+        typingTimer = null;
+        textEl.textContent = full;
+        appendActions(b, qa.actions);
+        stream.scrollTop = stream.scrollHeight;
+      }
+    }, 16);
+  };
+
+  const appendActions = (parent, actions = []) => {
+    if (!actions.length) return;
+    const row = document.createElement("div");
+    row.className = "ask-actions-row";
+    actions.forEach((a) => {
+      if (a.type === "url") {
+        const el = document.createElement("a");
+        el.className = "ask-act-btn";
+        el.href = a.url;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+        el.textContent = a.label;
+        row.appendChild(el);
+      } else {
+        const el = document.createElement("button");
+        el.className = "ask-act-btn";
+        el.type = "button";
+        el.textContent = a.label;
+        el.addEventListener("click", () => {
+          if (a.type === "exp") {
+            const exp = EXPERIENCES.find((x) => x.id === a.id);
+            if (exp) openDrawer({ kicker: exp.isCurrent ? "CURRENT INTERNSHIP" : "INTERNSHIP CASE STUDY", title: exp.company, role: exp.role, period: exp.period, summary: exp.summary, bullets: exp.bullets, tags: exp.skills, links: exp.links });
+          } else if (a.type === "scroll") {
+            document.getElementById(a.target)?.scrollIntoView({ behavior: "smooth" });
+            setOpen(false);
+          } else if (a.type === "palette") {
+            setOpen(false);
+            openCommandPalette();
+          } else if (a.type === "copy") {
+            copyText(a.value, a.msg || "已复制");
+          }
+        });
+        row.appendChild(el);
+      }
+    });
+    parent.appendChild(row);
+  };
+
+  promptsWrap.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-qa]");
+    if (!btn) return;
+    const qa = ASSISTANT_QA.find((x) => x.id === btn.dataset.qa);
+    if (qa) playAnswer(qa);
+  });
+
+  fab.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
+  closeBtn?.addEventListener("click", () => setOpen(false));
+}
+
+/* ============================================================================
    BOOT
    ============================================================================ */
 
@@ -1003,3 +1406,6 @@ initSegmentedFilters();
 initScrollSpy();
 initObservers();
 initPointerEffects();
+initLensDeck();
+initCommandPalette();
+initAskAssistant();
