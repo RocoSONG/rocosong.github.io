@@ -6,7 +6,7 @@ import {
   EDUCATION,
   AWARDS,
   SKILL_GROUPS,
-} from "./data.js";
+} from "./data.js?v=20261222b";
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
