@@ -2,97 +2,101 @@
 
 # 宋子昂 · Song Ziang
 
-**Personal Portfolio · Liquid Glass Edition**
+**AI 应用工程师（FDE） · AI 产品经理 · 数据驱动增长**
 
 *把复杂的业务问题，打磨成安静而可靠的智能系统。*
 
-[![Live Site](https://img.shields.io/badge/Live-rocosong.github.io-3e72a8?style=flat-square)](https://rocosong.github.io/)
-[![Zero Build](https://img.shields.io/badge/Architecture-Zero%20Build%20Static-3f8a78?style=flat-square)](#项目结构)
-[![Stack](https://img.shields.io/badge/Stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20ES%20Modules-5c758d?style=flat-square)](#项目结构)
-[![Hosted on](https://img.shields.io/badge/Deploy-GitHub%20Pages-6d788c?style=flat-square)](https://rocosong.github.io/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-rocosong.github.io-3e72a8?style=flat-square)](https://rocosong.github.io/)
+[![HKU](https://img.shields.io/badge/HKU-MSc%20Geospatial%20Data%20Science-3f8a78?style=flat-square)](#教育背景)
+[![Focus](https://img.shields.io/badge/Focus-FDE%20%C2%B7%20AI%20Agent%20%C2%B7%20Growth-5c758d?style=flat-square)](#核心能力)
+[![Email](https://img.shields.io/badge/Email-sza20040918%40outlook.com-6d788c?style=flat-square)](mailto:sza20040918@outlook.com)
 
-[访问线上主页 ↗](https://rocosong.github.io/) · [GitHub 主页](https://github.com/RocoSONG) · [增长罗盘 Demo ↗](https://rocosong.github.io/northstar/)
+[访问完整交互主页 ↗](https://rocosong.github.io/) · [GitHub](https://github.com/RocoSONG) · [增长罗盘 Demo ↗](https://rocosong.github.io/northstar/)
 
 </div>
 
 ---
 
-## 关于本站
+## 关于我
 
-这是 **宋子昂（Song Ziang）** 的个人主页源码仓库，托管于 **GitHub Pages**，采用 **零构建、无框架依赖** 的纯前端架构（原生 HTML5 + CSS3 + ES6+ JavaScript）。
+你好，我是**宋子昂**。本科毕业于**宁波诺丁汉大学数学与应用数学**，目前攻读**香港大学地理空间数据科学硕士**。
 
-页面整体遵循 **Apple 风格低饱和流体玻璃（Liquid Glass）** 美学与人文排版：
-- **双主题切换**：极昼雾玻（Sunlit Crystal Pearl） / 静夜墨玻（Obsidian Glass），支持本地记忆
-- **双中文字体切换**：顶部导航 **「宋 / 楷」** 一键切换典雅宋体（`Noto Serif SC`）与温润楷体，搭配 `Plus Jakarta Sans` 舒展英文/数字与 `Newsreader` 斜体署名
-- **高性能合成优化**：避免重度嵌套模糊滤镜与全屏 SVG 噪点，抽屉面板采用独立不透明滚动层并内置 Windows 鼠标滚轮惯性阻尼平滑
+我的核心优势在于把 **「数学统计底座 × AI 产品规则设计 × FDE 全栈工程交付」** 串联成完整闭环：既能拆解业务规则、设计 PRD / 漏斗 / A/B 实验与评测集，也能亲手将 LLM Agent、本地 OCR、跨系统工作流与前后端应用稳定交付到真实业务场景中。
 
 ---
 
-## 核心交互亮点
+## 目前正在做
 
-| 交互模块 | 功能体验 |
-| --- | --- |
-| **`⌘K` / `/` Spotlight 指令面板** | 实时模糊搜索经历、项目、外链，一键切换主题 / 字体 / 复制联系方式（支持键盘上下键、`Enter` 与 `Esc`） |
-| **首屏三态交互卡片** | 在 **「此刻」**（当前构建）、**「轨迹」**（2022–2026 时间轴节点）与 **「名片」**（Wallet 风格快捷名片）之间自由切换 |
-| **Ask Ziang 互动名片助手** | 右下角悬浮迷你问答，点击预设问题即可流式打字机回复，并附带直达详情 / Demo / 复制按钮 |
-| **FDE 四大架构节点探索** | 点击「深圳布宜诺创新科技」卡片内的 `01–04` 模块，实时切换数据流链路与核心设计说明 |
-| **Prompt Architect 交互演示** | 切换 3 个真实业务场景，直观体验「原始需求 → 模糊检测与动态追问 → 结构化指令输出」闭环 |
-| **A/B Lift 与显著性测算器** | 拖动对照组转化率、实验组转化率与样本量滑块，实时计算相对 Lift、z 统计量、双侧 p 值与决策建议 |
-| **技能图谱「能力溯源」** | 点击任意技能胶囊（如 `A/B Test`、`LLM API`、`Agent Workflow`），展开对应应用经历并一键跳转详拆 |
-| **细节微交互** | 弹性滑动胶囊导航、顶部滚动进度细线、背景流体光晕与空白区域点击水玻涟漪、卡片指针跟随高光、灵动岛式复制提示 |
+### 深圳布宜诺创新科技 · AI 应用工程师（FDE 方向）实习生
+
+深入企业组织发展（HR）真实作业流，端到端构建并持续迭代 **组织发展（HR）智能工作台**（`tool-hr-v2`）：
+
+- **全链路流程与四层建模**：打通 **Moka 招聘、钉钉 OA / 通讯录 / 考勤 / 年假 / Stream 机器人与企业邮箱**，围绕「人员 — 任职段 — 流程 — 档案」覆盖入职、常规离职、实习生离职专属流及协商离职全周期。
+- **隐私优先的混合 AI 架构**：证件与工资截图通过本地 OCR（`tesserocr` / `pypdf` / `pypdfium2`）解析，**敏感原件绝不外发外部大模型**；DeepSeek 仅受控辅助钉钉回复语义解析、工作交接整理与协商复盘，关键节点保留人工核对兜底。
+- **自动化文档与安全交付**：基于 React 19 + TypeScript + Node.js + FastAPI + SQLite 实现多主体合同与保密协议自动排版（Word/PDF）、可编辑 Excel 报表、动态人员配置乐观锁（`revision` → HTTP `409`）与 SHA-256 交付校验。
+- 相关仓库：[FDE-SaaS-project](https://github.com/RocoSONG/FDE-SaaS-project)（私有仓库，目前同步至正式基线 **`v1.544`**）
 
 ---
 
-## 收录的代表项目
+## 过往实习经历
 
-| 项目 | 简介 | 链接 |
-| --- | --- | --- |
-| **组织发展（HR）智能工作台** | 深圳布宜诺创新科技 FDE 实习工程交付，打通 Moka / 钉钉 / 企业邮箱与隐私优先本地 OCR | [GitHub（私有）](https://github.com/RocoSONG/FDE-SaaS-project) |
-| **“增长罗盘” Northstar** | AI 用户增长 Copilot，内嵌 Lift 预估与 A/B 统计检验，全栈部署可交互 Demo | [在线体验 ↗](https://rocosong.github.io/northstar/) · [源码](https://github.com/RocoSONG/northstar) |
-| **Prompt Architect** | Claude Code Skill，通过动态追问将模糊需求转化为可执行 AI 编程提示词 | [源码](https://github.com/RocoSONG/prompt-architect) |
-
----
-
-## 项目结构
-
-```text
-rocosong.github.io/
-├── .nojekyll       # 禁用 Jekyll 处理，直接托管纯静态资源
-├── index.html      # 页面语义结构、导航胶囊、三态卡片、⌘K 面板与迷你问答容器
-├── styles.css      # 流体玻璃视觉系统、双主题/双字体变量、响应式布局与动画
-├── data.js         # 结构化个人资料、实习、项目、时间轴、能力溯源与问答数据
-├── app.js          # 流体画布、涟漪、导航胶囊、交互演示、A/B 计算器与 Spotlight 逻辑
-└── README.md       # 仓库说明文档
-```
+| 时间 | 公司 | 岗位 | 核心成果 |
+| --- | --- | --- | --- |
+| `2026.5 — 2026.8` | **三顿半咖啡** | **AI 产品经理** | 主导小程序客服 Agent 规划、规则矩阵与 PRD 拆解，建立评测集与 UAT 验收机制；操盘「新品尝鲜」带来数万级 GMV 增量，落地库存动销看板完成 **2000+ 件**清仓 |
+| `2025.5 — 2025.8` | **京东零售** | **平台产品运营** | 独立闭环 618 PLUS 拉新项目（转化率达 **5%**）；从 0 到 1 搭建「每周爆款」频道，周均 GMV **120 万+**、CTR 由 `2.1%` 提升至 `3.4%`；编写 AI 选品 Skill 并自动化开卡礼监测 |
+| `2024.6 — 2024.8` | **MGCC 众引传播** | **解决方案** | 结合 Python/R 与 LLM 辅助跨行业研究，支撑 **3 个**项目立项；从 0 到 1 落地小红书搜索广告（管理预算 **50 万**），推动核心指标 CPE/CPM 下降 **40%** |
 
 ---
 
-## 本地预览与更新
+## 独立开发项目
 
-本站无需 `npm install` 或任何构建步骤，使用任意静态 HTTP 服务打开即可（因 `app.js` 使用 ES Modules，请通过本地服务访问而非直接双击 `index.html`）：
+### 「增长罗盘」Northstar — AI 用户增长 Copilot
+`2026.6 — 2026.9` · [在线体验 ↗](https://rocosong.github.io/northstar/) · [GitHub 源码](https://github.com/RocoSONG/northstar)
 
-```bash
-# Python 3
-python -m http.server 8090
+- 将增长策略策划、执行上线与效果复盘产品化，单次实验策划周期由 **7 天缩短至 1 小时**。
+- 内嵌「基线 + Lift」预估模型与 A/B 测试统计检验（自动计算差异、t 值与 p 值），基于 GitHub Pages + Vercel Serverless 全栈交付并支持多级降级与超时重试。
 
-# 或 Node.js
-npx serve -l 8090 .
-```
+### Prompt Architect — 提示词工程自动生成与优化 Skill
+`2026.2 — 2026.8` · [GitHub 源码](https://github.com/RocoSONG/prompt-architect)
 
-打开浏览器访问 `http://127.0.0.1:8090/` 即可预览。修改文案与经历只需编辑 `data.js`，并同步更新 `index.html` 与 `app.js` 中的 `?v=...` 版本参数即可自动穿透 GitHub Pages 浏览器缓存。
-
-> 旧版网站已完整备份于分支 [`legacy-backup-20261222`](https://github.com/RocoSONG/rocosong.github.io/tree/legacy-backup-20261222)。
+- 基于 Claude Code Skill 搭建「需求采集 → 模糊度检测 → 动态追问 → 结构化输出 → 反馈优化」闭环，测试中单次任务成功率提升 **80%**。
+- 沉淀输出 Schema、校验规则、失败案例与场景模板，支持版本化评测与快速复用。
 
 ---
 
-## 联系与交流
+## 教育背景
 
+- **香港大学（理学硕士）** · 地理空间数据科学 ｜ `2026.9 — 2027.11`（在读）
+  - 核心课程：机器学习、深度学习、空间统计学、空间数据科学与云计算、数据处理与时空分析
+- **宁波诺丁汉大学（理学学士）** · 数学与应用数学 ｜ `2022.9 — 2026.7`（已毕业）
+  - 核心课程：统计模型方法论、科学计算与数值分析、随机模型、复变函数、数学分析、优化理论
+
+### 竞赛荣誉
+- **全国一等奖** · 2024 全国商业精英挑战赛（`2023.12 — 2024.11`）
+- **湖南省一等奖** · 2024 “互联网+”创新创业大赛（`2023.5 — 2024.10`）
+- **华东区域优胜奖** · 2024 IMA 管理会计案例大赛（`2024.2 — 2024.9`）
+
+---
+
+## 核心能力
+
+- **AI 产品**：LLM API · Prompt Engineering · Agent Workflow · 意图识别 · 动态追问 · 结构化输出 · 知识库构建 · 测试集与评测 · 异常兜底
+- **产品运营**：需求拆解 · 用户调研 · 用户分层 · 智能选品 · 增长实验 · 漏斗分析 · 指标体系 · PRD · UAT · SOP · 跨部门协同 · 数据复盘
+- **数据分析**：SQL · Python · R · pandas · Tableau · A/B Test · t 检验 · 数据清洗 · 可视化看板 · 自动化监测与复盘
+- **工程交付**：React 19 / TypeScript · FastAPI · Node.js · SQLite · Claude Code Skill · Serverless · REST API · Git · 工作流自动化 · 降级与重试机制
+
+---
+
+## 联系我
+
+欢迎交流 **AI 应用工程（FDE）**、**AI Agent 产品设计**、**工作流工程化** 或 **数据驱动增长** 相关机会与合作：
+
+- **个人主页**：[https://rocosong.github.io/](https://rocosong.github.io/)
 - **Email**：`sza20040918@outlook.com`
 - **GitHub**：[@RocoSONG](https://github.com/RocoSONG)
-- **Live**：[https://rocosong.github.io/](https://rocosong.github.io/)
 
 ---
 
 <div align="center">
-<sub>© 2026 宋子昂 · Song Ziang · Built with restraint, clarity &amp; Liquid Glass</sub>
+<sub>本仓库同时托管 <a href="https://rocosong.github.io/">rocosong.github.io</a> 个人主页静态源码 · © 2026 宋子昂 · Song Ziang</sub>
 </div>
